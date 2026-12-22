@@ -438,19 +438,19 @@
 
   // Local Stats & Shop Wallet Persistence
   const localStats = JSON.parse(
-    localStorage.getItem("wiener_doge_local_v8") ||
-      localStorage.getItem("wiener_doge_local_v7") ||
-      localStorage.getItem("wiener_doge_local_v6") ||
+    localStorage.getItem("wiener_doge_local_v9") ||
+      localStorage.getItem("wiener_doge_local_v9") ||
+      localStorage.getItem("wiener_doge_local_v9") ||
       "{}"
   );
   let highScore = Number(
-    localStats.best_score || localStorage.getItem("wiener_doge_best_v2") || 0
+    localStats.best_score || localStorage.getItem("wiener_doge_best_v9") || 0
   );
   let cloudProfile = null;
 
   const shopState = (() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("wiener_doge_shop_v8") || "{}");
+      const saved = JSON.parse(localStorage.getItem("wiener_doge_shop_v9") || "{}");
       const owned = Array.isArray(saved.owned) ? Array.from(new Set(["classic", ...saved.owned])) : ["classic"];
       const equipped = owned.includes(saved.equipped) ? saved.equipped : "classic";
       const spent = Math.max(0, Number(saved.spent || 0));
@@ -461,7 +461,7 @@
   })();
 
   function saveShopState() {
-    localStorage.setItem("wiener_doge_shop_v8", JSON.stringify(shopState));
+    localStorage.setItem("wiener_doge_shop_v9", JSON.stringify(shopState));
   }
 
   function getActiveSkin() {
@@ -484,7 +484,7 @@
     localStats.best_hotdogs = Math.max(Number(localStats.best_hotdogs || 0), Math.floor(runHotdogs));
     localStats.total_hotdogs = Number(localStats.total_hotdogs || 0) + Math.floor(runHotdogs);
     localStats.total_runs = Number(localStats.total_runs || 0) + 1;
-    localStorage.setItem("wiener_doge_local_v8", JSON.stringify(localStats));
+    localStorage.setItem("wiener_doge_local_v9", JSON.stringify(localStats));
   }
 
   function updatePlayerChrome() {
