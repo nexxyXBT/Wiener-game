@@ -767,7 +767,8 @@
           .map((row) => renderLeaderboardRow(row, scope, Boolean(meId && row.telegram_id === meId)))
           .join("");
       }
-      if (data.me) {
+      const inTopList = Boolean(meId && entries.some((row) => row.telegram_id === meId));
+      if (data.me && !inTopList) {
         lbFooterMe.innerHTML = renderLeaderboardRow(data.me, scope, true);
         lbFooterMe.classList.remove("hidden");
       }
@@ -1108,7 +1109,7 @@
 
     syncStatusEl.classList.remove("hidden", "ok");
     syncStatusEl.textContent = TG.isTelegram
-      ? "Saving run to Supabase leaderboard..."
+      ? "Saving run to leaderboard..."
       : "Local browser run — open in Telegram to rank globally.";
 
     if (!TG.isTelegram) return;
