@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#140D24" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#140D24" />
+  <meta name="color-scheme" content="dark" />
+  <title>$WIENER DOGE — Solana Arcade Runner</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css?v=8.4" />
+</head>
+<body>
+  <main class="viewport">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Top Tactile Resource Bar -->
+    <header class="top-hud">
+      <button id="profileBtn" class="player-badge" type="button" aria-label="Open Runner Profile">
+        <span id="playerAvatar" class="avatar-frame">
+          <img src="assets/icon_profile.png" width="38" height="38" alt="" />
+        </span>
+        <span class="player-meta">
+          <strong id="playerName">Guest Runner</strong>
+          <span id="playerRank" class="rank-caption">Local run</span>
+        </span>
+      </button>
+
+      <div class="resource-group">
+        <div class="resource-chip" aria-label="Score">
+          <img src="assets/icon_crown.png" width="24" height="24" alt="" class="chip-icon" />
+          <span id="score" class="chip-val">00000</span>
+        </div>
+
+        <div class="resource-chip hide-xs" aria-label="Best Score">
+          <img src="assets/icon_trophy.png" width="22" height="22" alt="" class="chip-icon" />
+          <span id="highScore" class="chip-val">00000</span>
+        </div>
+
+        <button id="hudHotdogBtn" class="resource-chip hotdog-chip" type="button" aria-label="Open Skin Shop">
+          <img src="assets/hotdog.png" width="24" height="24" alt="" class="chip-icon" />
+          <span id="hotdogs" class="chip-val">0</span>
+        </button>
+
+        <button id="muteBtn" class="icon-trigger" type="button" aria-label="Toggle Sound">
+          <img id="muteIcon" src="assets/icon_sound.png" width="28" height="28" alt="Sound on" />
+        </button>
+      </div>
+    </header>
+
+    <!-- One-shot split-screen tap guide -->
+    <div id="tapGuide" class="tap-guide hidden" aria-hidden="true">
+      <div class="tap-zone left">
+        <span class="tap-ring">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </span>
+        <strong>Hold left</strong>
+        <span>Slide</span>
+      </div>
+      <div class="tap-zone right">
+        <span class="tap-ring tap-ring-jump">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+        </span>
+        <strong>Tap right</strong>
+        <span>Jump</span>
+      </div>
+    </div>
+
+    <!-- Open Mobile Arcade Lobby -->
+    <section id="lobbyLayer" class="lobby-layer" aria-label="Game Lobby">
+      <div id="titleBanner" class="title-banner">
+        <img src="assets/icon_profile.png" width="84" height="84" alt="$WIENER DOGE crest" class="hero-crest" />
+        <h1 class="game-title">$WIENER DOGE</h1>
+        <p class="hero-tagline">Dodge crimson cards and crash candles. Stack hotdogs to unlock custom skins.</p>
+      </div>
+
+      <!-- Run Results Placard (Game Over only) -->
+      <div id="resultsPlacard" class="results-placard hidden">
+        <h2 id="resultsHeading" class="results-heading">Bonked!</h2>
+        <div class="results-ledger">
+          <div class="ledger-cell">
+            <img src="assets/icon_crown.png" width="26" height="26" alt="" />
+            <span class="ledger-label">Score</span>
+            <strong id="finalScore">0</strong>
+          </div>
+          <div class="ledger-cell">
+            <img src="assets/hotdog.png" width="26" height="26" alt="" />
+            <span class="ledger-label">Hotdogs</span>
+            <strong id="finalHotdogs">0</strong>
+          </div>
+          <div class="ledger-cell">
+            <img src="assets/icon_trophy.png" width="26" height="26" alt="" />
+            <span class="ledger-label">Best</span>
+            <strong id="finalBest">0</strong>
+          </div>
+        </div>
+        <p id="syncStatus" class="sync-note hidden"></p>
+      </div>
+
+      <!-- Bottom Tactile Arcade Dock (5 custom 2D icons: Ranks, Shop, Play, Profile, Share) -->
+      <nav class="arcade-dock" aria-label="Main Actions">
+        <button id="dockRanksBtn" class="dock-tile" type="button">
+          <img src="assets/icon_trophy.png" width="44" height="44" alt="" class="dock-art" />
+          <span>Ranks</span>
+        </button>
+
+        <button id="dockShopBtn" class="dock-tile" type="button">
+          <img src="assets/icon_shop.png?v=8.1" width="44" height="44" alt="" class="dock-art" />
+          <span>Shop</span>
+        </button>
+
+        <button id="playBtn" class="dock-cta" type="button">
+          <img id="playBtnIcon" src="assets/icon_play.png" width="52" height="52" alt="" class="dock-cta-art" />
+          <span id="playBtnLabel">Play</span>
+        </button>
+
+        <button id="dockProfileBtn" class="dock-tile" type="button">
+          <img src="assets/icon_profile.png" width="44" height="44" alt="" class="dock-art" />
+          <span>Profile</span>
+        </button>
+
+        <button id="dockShareBtn" class="dock-tile" type="button">
+          <img src="assets/icon_share.png" width="44" height="44" alt="" class="dock-art" />
+          <span>Share</span>
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Wiener Skin Shop Modal with Live Animated Preview -->
+  <div id="shopModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="shopHeading">
+    <div class="modal-card shop-card">
+      <div class="modal-head">
+        <div class="modal-title-row">
+          <img src="assets/icon_shop.png?v=8.1" width="38" height="38" alt="" />
+          <div>
+            <h2 id="shopHeading">Skin Shop</h2>
+            <p class="modal-sub">Tap any outfit to preview its gallop and leap</p>
+          </div>
+        </div>
+        <div class="shop-head-right">
+          <div class="wallet-pill" aria-label="Spendable Hotdogs">
+            <img src="assets/hotdog.png" width="22" height="22" alt="" />
+            <strong id="shopBalance">0</strong>
+          </div>
+          <button id="closeShopBtn" class="close-btn" type="button" aria-label="Close shop">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Interactive Preview Stage -->
+      <div class="preview-stage">
+        <div class="preview-canvas-wrap">
+          <canvas id="shopPreviewCanvas" width="360" height="170"></canvas>
+          <button id="previewPoseBtn" class="pose-toggle" type="button">Test Jump</button>
+        </div>
+
+        <div class="preview-details">
+          <div class="preview-copy">
+            <h3 id="previewSkinName">Classic Wiener</h3>
+            <p id="previewSkinDesc">Original black-and-tan dachshund in galaxy shades and gold heart collar.</p>
+          </div>
+          <button id="shopActionBtn" class="action-btn primary-action shop-cta" type="button">Equipped</button>
+        </div>
+      </div>
+
+      <!-- 6-Skin Wardrobe Grid -->
+      <div id="shopGrid" class="shop-grid" role="listbox" aria-label="Available Wiener Skins"></div>
+    </div>
+  </div>
+
+  <!-- Global Supabase Leaderboard Modal -->
+  <div id="leaderboardModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lbHeading">
+    <div class="modal-card lb-card">
+      <div class="modal-head">
+        <div class="modal-title-row">
+          <img src="assets/icon_trophy.png" width="34" height="34" alt="" />
+          <div>
+            <h2 id="lbHeading">Global Leaderboard</h2>
+            <p class="modal-sub">Verified Telegram runs stored in Supabase</p>
+          </div>
+        </div>
+        <button id="closeLbBtn" class="close-btn" type="button" aria-label="Close leaderboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-scope="all_time" type="button" role="tab" aria-selected="true">All-Time</button>
+        <button class="tab-btn" data-scope="weekly" type="button" role="tab" aria-selected="false">Weekly</button>
+        <button class="tab-btn" data-scope="hotdogs" type="button" role="tab" aria-selected="false">Top Hotdogs</button>
+      </div>
+
+      <div id="lbBody" class="lb-body">
+        <div class="lb-state">Loading rankings...</div>
+      </div>
+
+      <div id="lbFooterMe" class="lb-me hidden"></div>
+    </div>
+  </div>
+
+  <!-- Player Profile Modal -->
+  <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileHeading">
+    <div class="modal-card profile-card">
+      <div class="modal-head">
+        <div class="modal-title-row">
+          <img src="assets/icon_profile.png" width="34" height="34" alt="" />
+          <h2 id="profileHeading">Runner Profile</h2>
+        </div>
+        <button id="closeProfileBtn" class="close-btn" type="button" aria-label="Close profile">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="profile-hero">
+        <div id="profileBigAvatar" class="big-avatar">
+          <img src="assets/icon_profile.png" width="56" height="56" alt="" />
+        </div>
+        <div>
+          <h3 id="profileDisplayName">Guest Runner</h3>
+          <p id="profileModeTag" class="modal-sub">Playing locally in browser</p>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="p-stat"><span class="p-label">Best score</span><strong id="pBestScore">0</strong></div>
+        <div class="p-stat"><span class="p-label">Global rank</span><strong id="pGlobalRank">—</strong></div>
+        <div class="p-stat"><span class="p-label">Total hotdogs</span><strong id="pTotalHotdogs">0</strong></div>
+        <div class="p-stat"><span class="p-label">Total runs</span><strong id="pTotalRuns">0</strong></div>
+        <div class="p-stat"><span class="p-label">Daily streak</span><strong id="pStreak">0d</strong></div>
+        <div class="p-stat"><span class="p-label">Skins owned</span><strong id="pSkinsOwned">1 / 6</strong></div>
+      </div>
+
+      <div class="profile-actions">
+        <button id="profileShareBtn" class="action-btn primary-action" type="button">
+          <img src="assets/icon_share.png" width="24" height="24" alt="" />
+          <span>Share score in Telegram</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="tg-client.js?v=8.4"></script>
+  <script src="game.js?v=8.4"></script>
+</body>
+</html>

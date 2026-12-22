@@ -1,0 +1,17 @@
+{
+  "name": "wiener-doge-runner",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "$WIENER DOGE Solana Endless Runner \u2014 Telegram Mini App hosted on Vercel with Supabase leaderboards",
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "npx serve public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  }
+}

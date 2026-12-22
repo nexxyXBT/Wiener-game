@@ -1,0 +1,81 @@
+{
+  "game": "$WIENER DOGE RUNNER",
+  "version": "8.4.0",
+  "platform": "Telegram Mini App (Vercel + Supabase)",
+  "theme": "Royal Purple & Bullion Gold Illustrated Arcade",
+  "skins": [
+    {
+      "id": "classic",
+      "name": "Classic Wiener",
+      "cost": 0
+    },
+    {
+      "id": "hotdog",
+      "name": "Hotdog Wiener",
+      "cost": 150
+    },
+    {
+      "id": "cyber",
+      "name": "Cyber Wiener",
+      "cost": 200
+    },
+    {
+      "id": "astro",
+      "name": "Astro Wiener",
+      "cost": 250
+    },
+    {
+      "id": "ninja",
+      "name": "Ninja Wiener",
+      "cost": 300
+    },
+    {
+      "id": "king",
+      "name": "Royal King Wiener",
+      "cost": 350
+    }
+  ],
+  "sprites": [
+    "assets/background.jpg",
+    "assets/bonked.png",
+    "assets/duck.png",
+    "assets/favicon.png",
+    "assets/hotdog.png",
+    "assets/icon_crown.png",
+    "assets/icon_play.png",
+    "assets/icon_profile.png",
+    "assets/icon_replay.png",
+    "assets/icon_share.png",
+    "assets/icon_shop.png",
+    "assets/icon_sound.png",
+    "assets/icon_sound_off.png",
+    "assets/icon_trophy.png",
+    "assets/jump.png",
+    "assets/obstacle_candle.png",
+    "assets/obstacle_card.png",
+    "assets/obstacle_hydrant.png",
+    "assets/run_1.png",
+    "assets/run_2.png",
+    "assets/run_3.png",
+    "assets/run_4.png",
+    "assets/run_5.png",
+    "assets/skins/astro/jump.png",
+    "assets/skins/astro/run_1.png",
+    "assets/skins/astro/run_2.png",
+    "assets/skins/cyber/jump.png",
+    "assets/skins/cyber/run_1.png",
+    "assets/skins/cyber/run_2.png",
+    "assets/skins/hotdog/jump.png",
+    "assets/skins/hotdog/run_1.png",
+    "assets/skins/hotdog/run_2.png",
+    "assets/skins/king/jump.png",
+    "assets/skins/king/run_1.png",
+    "assets/skins/king/run_2.png",
+    "assets/skins/ninja/jump.png",
+    "assets/skins/ninja/run_1.png",
+    "assets/skins/ninja/run_2.png"
+  ],
+  "audio": [
+    "assets/bgm.mp3"
+  ]
+}
