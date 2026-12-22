@@ -20,3 +20,4 @@ Open `http://127.0.0.1:3000` in your browser.
 - Added looping background music (`public/assets/bgm.mp3`) synced to the mute toggle and tab visibility.
 - Increased every purchasable skin price by +100 hotdogs (`150` / `200` / `250` / `300` / `350`).
 - Lowered background music volume (`0.28` -> `0.10`) so jump, hotdog, and bonk/whine SFX stand out clearly.
+# Wiener-game
